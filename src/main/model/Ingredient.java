@@ -12,4 +12,9 @@ public class Ingredient {
     public String  getName() {
         return null; // stub
     }
+
+    //EFFECTS: returns true if this ingredient has the same name as other
+    public boolean equalsSameName(Ingredient ingredient) {
+    return false; //stub
+    }
 }

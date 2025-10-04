@@ -26,4 +26,16 @@ public class Recipe {
     public List<Ingredient> getIngredients() {
         return null; // stub
     }
+
+    //MODIFIES: this
+    //EFFECTS: adds the given ingredient to the recipe
+    public void addIngredient(Ingredient ingredient) {
+        // stub
+    }
+
+    //MODIFIES: this
+    //EFFECTS: removes the given ingredient from the recipe
+    public void removeIngredient(Ingredient ingredient) {
+        // stub
+    }
 }
