@@ -1,53 +1,69 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Test;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class ShoppingListTest {
     private ShoppingList testShoppingList;
-    private Ingredient egg;
-    private Ingredient tomato;
+    private RecipeList testRecipeList;
+    private Recipe pasta;
+    private Recipe tomatoEgg;
 
     @BeforeEach
     void runBefore() {
         testShoppingList = new ShoppingList();
-        egg = new Ingredient("egg");
-        tomato = new Ingredient("tomato");
+        testRecipeList = new RecipeList();
+
+        pasta = new Recipe("Tomato pasta", "Western", Arrays.asList(
+                new Ingredient("pasta"),
+                new Ingredient("tomato"),
+                new Ingredient("cheese")
+        ));
+
+        tomatoEgg = new Recipe("Tomato egg stir-fry", "Asian", Arrays.asList(
+                new Ingredient("tomato"),
+                new Ingredient("egg")
+        ));
+
+        testRecipeList.addNewRecipe(pasta);
+        testRecipeList.addNewRecipe(tomatoEgg);
     }
 
     @Test
     void testConstructor() {
-        assertEquals(0, testShoppingList.getItems().size());
-        assertTrue(testShoppingList.getItems().isEmpty());
+        assertTrue(testShoppingList.getAllIngredients().isEmpty());
     }
 
     @Test
-    void testAddItem(){
-        testShoppingList.addItem(egg);
-        testShoppingList.addItem(tomato);
-        assertEquals(2, testShoppingList.getItems().size());
-        assertTrue(testShoppingList.getItems().contains(egg));
-        assertEquals("tomato",testShoppingList.getItems().get(1).getName());
-    }
-
-    @Test
-    void testRemoveItem() {
-        testShoppingList.addItem(egg);
-        testShoppingList.addItem(tomato);
-        testShoppingList.removeItem(egg);
-        assertEquals(1,testShoppingList.getItems().size());
-        assertFalse(testShoppingList.getItems().contains(egg));
+    void testAddIngredientsToBuy(){
+        testShoppingList.addIngredientToBuy("egg");
+        testShoppingList.addIngredientToBuy("egg");
+        assertEquals(1, testShoppingList.getAllIngredients().size());
+        assertTrue(testShoppingList.getAllIngredients().contains("egg"));
     }
     
     @Test
-    void testClearList() {
-        testShoppingList.addItem(egg);
-        testShoppingList.addItem(tomato);
-        testShoppingList.clearList();
-        assertEquals(0, testShoppingList.getItems().size());
+    void testAddMissingIngredients() {
+        List<String> available = new ArrayList<>();
+        available.add("tomato");
+
+        List<Recipe> selected = new ArrayList<>();
+        selected.add(tomatoEgg);
+        selected.add(pasta);
+
+        testShoppingList.addMissingIngredients(selected, available, testRecipeList);
+
+        List<String> items = testShoppingList.getAllIngredients();
+        assertTrue(items.contains("egg"));
+        assertTrue(items.contains("pasta"));
+        assertTrue(items.contains("cheese"));
+        assertEquals(3, items.size());
     }
 }

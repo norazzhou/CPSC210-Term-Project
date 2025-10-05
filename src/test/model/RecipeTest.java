@@ -11,58 +11,67 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class RecipeTest {
-    private Recipe omelette;
-    private Recipe tomatoEgg;
-    private Ingredient egg;
+    private Recipe testRecipe;
     private Ingredient tomato;
-    private List<Ingredient> ingredientsA;
-    private List<Ingredient> ingredientsB;
+    private Ingredient egg;
 
     @BeforeEach
     void runBefore() {
-        List<Ingredient> ingredientsA = new ArrayList<>();
-        ingredientsA.add(tomato);
+        tomato = new Ingredient("tomato");
+        egg = new Ingredient("egg");
 
-        List<Ingredient> ingredientsB = new ArrayList<>();
-        ingredientsB.add(tomato);
-        ingredientsB.add(egg);
+        List<Ingredient> ingredients = new ArrayList<>();
+        ingredients.add(tomato);
+        ingredients.add(egg);
 
-        omelette = new Recipe("Omelette","Western", ingredientsB);
-        tomatoEgg = new Recipe("Tomato egg stir-fry","Asian", ingredientsB);
-
+        testRecipe = new Recipe("Tomato egg stir-fry", "Asian", ingredients);
     }
 
     @Test
     void testConstructor() {
-        assertEquals("omelette",omelette.getName());
-        assertEquals("Western",omelette.getCuisineType());
-        assertEquals(ingredientsA,omelette.getIngredients());
-
-        assertEquals("Tomato egg stir-fry",tomatoEgg.getName());
-        assertEquals("Asian",tomatoEgg.getCuisineType());
-        assertEquals(ingredientsB,tomatoEgg.getIngredients());
+        assertEquals("Tomato egg stir-fry", testRecipe.getName());
+        assertEquals("Asian", testRecipe.getCuisineType());
+        assertEquals(2, testRecipe.getIngredients().size());
     }
 
-    @Test
-    void testAddIngredient() {
-        Ingredient butter = new Ingredient("butter");
-        ingredientsA.add(butter);
-        assertEquals(ingredientsA,omelette.getIngredients());
-        assertTrue(omelette.getIngredients().contains(butter));
-        assertEquals(2, omelette.getIngredients().size());
 
-        Ingredient cheese = new Ingredient("cheese");
-        ingredientsA.add(cheese);
-        assertEquals(ingredientsA,omelette.getIngredients());
-        assertTrue(omelette.getIngredients().contains(cheese));
-        assertEquals(3, omelette.getIngredients().size());
-    }
 
     @Test
-    void testRemoveIngredient() {
-        ingredientsB.remove(egg);
-        assertEquals(ingredientsB,tomatoEgg.getIngredients());
-        assertFalse(tomatoEgg.getIngredients().contains(egg));
-        assertEquals(1, tomatoEgg.getIngredients().size());
+    void testMatchesAnyTrue() {
+    List<String> available = new ArrayList<>();
+    available.add("egg");
+    assertTrue(testRecipe.matchesAny(available));
+}
+
+    @Test
+    void testMatchesAnyFalse() {
+    List<String> available = new ArrayList<>();
+    available.add("beef");
+    assertFalse(testRecipe.matchesAny(available));
+}
+
+@Test
+void testMatchesAnyMultiple() {
+    List<String> available = new ArrayList<>();
+    available.add("beef");
+    available.add("tomato");
+    available.add("onion");
+    assertTrue(testRecipe.matchesAny(available));
+}
+
+@Test
+void testMatchesAnyEmptyList() {
+    List<String> available = new ArrayList<>();
+    assertFalse(testRecipe.matchesAny(available));
+}
+
+     @Test
+    void testgetMissingIngredients() {
+        List<String> available = new ArrayList<>();
+        available.add("tomato");
+
+        List<String> missing = testRecipe.getMissingIngredients(available);
+        assertEquals(1, missing.size());
+        assertTrue(missing.contains("egg"));
     }
 }

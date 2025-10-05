@@ -25,8 +25,7 @@ public class IngredientTest {
 
     @Test
     void testEqualsSameName() {
-        Ingredient testIngredient = new Ingredient("tomato");
-        assertTrue(tomato.equals(testIngredient));
-        assertFalse(egg.equals(testIngredient));
+        assertTrue(tomato.equalsSameName("tomato"));
+        assertFalse(egg.equalsSameName("tomato"));
     }
 }

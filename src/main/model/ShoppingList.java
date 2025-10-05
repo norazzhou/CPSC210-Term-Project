@@ -1,35 +1,37 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ShoppingList {
-    private List<Ingredient> items;
+    private List<String> ingredientsToBuy;
 
     //EFFECTS: constructs an empty shopping list
     public ShoppingList() {
-        // stub
+        this.ingredientsToBuy = new ArrayList<>();
+    }
+
+    // EFFECTS: returns list of all ingredients in the shopping list
+    public List<String> getAllIngredients() {
+        return ingredientsToBuy;
     }
 
     //MODIFIES: this
     //EFFECTS: adds ingredient to shopping list if not already present
-    public void addItem(Ingredient ingredient) {
-        // stub
-    }
-    
-    //MODIFIES: this
-    //EFFECTS: removes ingredient from shopping list if present
-    public void removeItem(Ingredient ingredient) {
-        // stub
+    public void addIngredientToBuy(String ingredient) {
+        if(!ingredientsToBuy.contains(ingredient)) {
+            ingredientsToBuy.add(ingredient);
+        }
     }
 
-    //EFFECTS: returns list of all ingredients in the shopping list
-    public List<Ingredient> getItems() {
-        return null; // stub
-    }
-
-    //MODIFIES: this
-    //EFFECTS: clears all ingredients in the shopping list
-    public void clearList() {
-        // stub
+    // MODIFIES: this
+    // EFFECTS: adds all missing ingredients for the selected recipes
+    public void addMissingIngredients(List<Recipe> selectedRecipes, List<String> availableIngredients, RecipeList recipes) {
+        for (Recipe recipe : selectedRecipes) {
+            List<String> missing = recipes.getMissingIngredients(recipe, availableIngredients);
+            for (String ingredient : missing) {
+                addIngredientToBuy(ingredient);
+            }
+        }
     }
 }

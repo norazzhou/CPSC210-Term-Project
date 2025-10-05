@@ -5,16 +5,20 @@ public class Ingredient {
 
     // EFFECTS: constructs an ingredient object
     public Ingredient(String name) {
-        //stub
+        this.name = name;
     }
 
     // EFFECTS: return an ingredient's name
     public String  getName() {
-        return null; // stub
+        return name;
     }
 
-    //EFFECTS: returns true if this ingredient has the same name as other
-    public boolean equalsSameName(Ingredient ingredient) {
-    return false; //stub
+    //EFFECTS: returns true if this ingredient has the same name as the submitted ingredient
+    public boolean equalsSameName(String submittedIngredient) {
+        if(name.equals(submittedIngredient)){
+            return true;
+        } else {
+            return false;
+        }
     }
 }
