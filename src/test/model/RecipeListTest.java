@@ -1,7 +1,6 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -37,7 +36,7 @@ public class RecipeListTest {
     @Test
     void testConstructor() {
         RecipeList emptyBook = new RecipeList();
-        assertTrue(emptyBook.getAllRecipes().isEmpty());
+        assertTrue(emptyBook.getRecipes().isEmpty());
     }
 
     @Test
@@ -45,28 +44,14 @@ public class RecipeListTest {
         Recipe curry = new Recipe("Curry", "Asian", Arrays.asList(
                 new Ingredient("chicken"), new Ingredient("curry powder")));
         testRecipeList.addNewRecipe(curry);
-        assertEquals(3, testRecipeList.getAllRecipes().size());
+        assertEquals(3, testRecipeList.getRecipes().size());
     }
 
     @Test
     void testAddRecipeAndGetAllRecipes() {
-        assertEquals(2, testRecipeList.getAllRecipes().size());
-        assertTrue(testRecipeList.getAllRecipes().contains(tomatoEgg));
-        assertTrue(testRecipeList.getAllRecipes().contains(pancake));
-    }
-
-    @Test
-    void testRemoveRecipe() {
-        testRecipeList.removeRecipe(tomatoEgg);
-        assertEquals(1, testRecipeList.getAllRecipes().size());
-        assertFalse(testRecipeList.getAllRecipes().contains(tomatoEgg));
-    }
-
-    @Test
-    void testGetAllRecipeNames() {
-        List<String> names = testRecipeList.getAllRecipeNames();
-        assertTrue(names.contains("Tomato egg stir-fry"));
-        assertTrue(names.contains("Pancake"));
+        assertEquals(2, testRecipeList.getRecipes().size());
+        assertTrue(testRecipeList.getRecipes().contains(tomatoEgg));
+        assertTrue(testRecipeList.getRecipes().contains(pancake));
     }
 
     @Test
@@ -81,7 +66,7 @@ public class RecipeListTest {
         List<String> available = Arrays.asList("tomato", "egg");
         List<Recipe> matched = testRecipeList.findMatchingRecipes(available, "Asian");
         assertEquals(1, matched.size());
-        assertEquals("Tomato egg stir-fry", matched.get(0).getName());
+        assertEquals("Tomato egg stir-fry", matched.get(0).getTitle());
     }
 
     @Test

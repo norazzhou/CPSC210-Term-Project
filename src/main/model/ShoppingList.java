@@ -6,18 +6,18 @@ import java.util.List;
 public class ShoppingList {
     private List<String> ingredientsToBuy;
 
-    //EFFECTS: constructs an empty shopping list
+    // EFFECTS: constructs an empty shopping list
     public ShoppingList() {
         this.ingredientsToBuy = new ArrayList<>();
     }
 
     // EFFECTS: returns list of all ingredients in the shopping list
-    public List<String> getAllIngredients() {
+    public List<String> getIngredientsInShoppingList() {
         return ingredientsToBuy;
     }
 
-    //MODIFIES: this
-    //EFFECTS: adds ingredient to shopping list if not already present
+    // MODIFIES: this
+    // EFFECTS: adds ingredient to shopping list if not already present
     public void addIngredientToBuy(String ingredient) {
         if(!ingredientsToBuy.contains(ingredient)) {
             ingredientsToBuy.add(ingredient);

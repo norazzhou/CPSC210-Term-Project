@@ -29,7 +29,7 @@ public class RecipeTest {
 
     @Test
     void testConstructor() {
-        assertEquals("Tomato egg stir-fry", testRecipe.getName());
+        assertEquals("Tomato egg stir-fry", testRecipe.getTitle());
         assertEquals("Asian", testRecipe.getCuisineType());
         assertEquals(2, testRecipe.getIngredients().size());
     }
@@ -38,40 +38,30 @@ public class RecipeTest {
 
     @Test
     void testMatchesAnyTrue() {
-    List<String> available = new ArrayList<>();
-    available.add("egg");
-    assertTrue(testRecipe.matchesAny(available));
-}
+        List<String> available = new ArrayList<>();
+        available.add("egg");
+        assertTrue(testRecipe.matchesAny(available));
+    }
 
     @Test
     void testMatchesAnyFalse() {
-    List<String> available = new ArrayList<>();
-    available.add("beef");
-    assertFalse(testRecipe.matchesAny(available));
-}
-
-@Test
-void testMatchesAnyMultiple() {
-    List<String> available = new ArrayList<>();
-    available.add("beef");
-    available.add("tomato");
-    available.add("onion");
-    assertTrue(testRecipe.matchesAny(available));
-}
-
-@Test
-void testMatchesAnyEmptyList() {
-    List<String> available = new ArrayList<>();
-    assertFalse(testRecipe.matchesAny(available));
-}
-
-     @Test
-    void testgetMissingIngredients() {
         List<String> available = new ArrayList<>();
-        available.add("tomato");
+        available.add("beef");
+        assertFalse(testRecipe.matchesAny(available));
+    }
 
-        List<String> missing = testRecipe.getMissingIngredients(available);
-        assertEquals(1, missing.size());
-        assertTrue(missing.contains("egg"));
+    @Test
+    void testMatchesAnyMultiple() {
+        List<String> available = new ArrayList<>();
+        available.add("beef");
+        available.add("tomato");
+        available.add("onion");
+        assertTrue(testRecipe.matchesAny(available));
+    }
+    
+    @Test
+    void testMatchesAnyEmptyList() {
+        List<String> available = new ArrayList<>();
+        assertFalse(testRecipe.matchesAny(available));
     }
 }

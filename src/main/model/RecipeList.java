@@ -6,21 +6,20 @@ import java.util.List;
 public class RecipeList {
     private List<Recipe> recipes;
 
-    //EFFECTS: constructs an empty recipe list
+    // EFFECTS: constructs an empty recipe list
     public RecipeList() {
         recipes = new ArrayList<>();
     }
 
-    //MODIFIES: this
-    //EFFECTS: adds a recipe to the recipe list
+    // EFFECTS: returns list of all recipes the recipe list
+    public List<Recipe> getRecipes() {
+        return recipes;
+    }    
+
+    // MODIFIES: this
+    // EFFECTS: adds a recipe to the recipe list
     public void addNewRecipe(Recipe recipe) {
         recipes.add(recipe); 
-    }
-
-    //MODIFIES: this
-    //EFFECTS: removes a recipe from the recipe list
-    public void removeRecipe(Recipe recipe) {
-        recipes.remove(recipe);
     }
 
     // EFFECTS: returns a list of recipes that contain at least one of the user's available ingredients
@@ -47,7 +46,6 @@ public class RecipeList {
             for (String available : availableIngredients) {
                 if (ing.equalsSameName(available)) {
                     hasIt = true;
-                    break;
                 }
             }
             if (!hasIt) {
@@ -56,18 +54,4 @@ public class RecipeList {
         }
         return missing;
     }
-
-    // EFFECTS: returns a list of all recipe names
-    public List<String> getAllRecipeNames() {
-        List<String> names = new ArrayList<>();
-        for (Recipe r : recipes) {
-            names.add(r.getName());
-        }
-        return names;
-    }
-
-    //EFFECTS: returns list of all recipes the recipe list
-    public List<Recipe> getAllRecipes() {
-        return recipes;
-    }    
 }

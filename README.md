@@ -13,5 +13,5 @@ This project is interesting because it solves the problem of deciding what to co
 
 - As a user, I want to be able to add a recipe to my recipe collection and specify its name, cuisine type and list of ingredients.
 - As a user, I want to be able to view a list of the names of the recipes in my collection so that I can see what options are available.
-- As a user, I want to be able to select the ingredients I currently have at home and a cuisine type, so that the application can generate a ranked list of recipes showing the overlap with my available ingredients and the missing items.
+- As a user, I want to be able to select the ingredients I currently have at home and a cuisine type, so that the application can generate a list of recipes showing the overlap with my available ingredients and the missing items.
 - As a user, I want to be able to select one or more recipes from the recommended list so that the missing ingredients are automatically added to a shopping list.

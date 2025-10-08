@@ -38,15 +38,15 @@ public class ShoppingListTest {
 
     @Test
     void testConstructor() {
-        assertTrue(testShoppingList.getAllIngredients().isEmpty());
+        assertTrue(testShoppingList.getIngredientsInShoppingList().isEmpty());
     }
 
     @Test
     void testAddIngredientsToBuy(){
         testShoppingList.addIngredientToBuy("egg");
         testShoppingList.addIngredientToBuy("egg");
-        assertEquals(1, testShoppingList.getAllIngredients().size());
-        assertTrue(testShoppingList.getAllIngredients().contains("egg"));
+        assertEquals(1, testShoppingList.getIngredientsInShoppingList().size());
+        assertTrue(testShoppingList.getIngredientsInShoppingList().contains("egg"));
     }
     
     @Test
@@ -60,7 +60,7 @@ public class ShoppingListTest {
 
         testShoppingList.addMissingIngredients(selected, available, testRecipeList);
 
-        List<String> items = testShoppingList.getAllIngredients();
+        List<String> items = testShoppingList.getIngredientsInShoppingList();
         assertTrue(items.contains("egg"));
         assertTrue(items.contains("pasta"));
         assertTrue(items.contains("cheese"));

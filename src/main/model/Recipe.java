@@ -4,28 +4,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Recipe {
-    private String name;
+    private String title;
     private String cuisineType;
     private List<Ingredient> ingredients;
 
-    //EFFECTS: constructs a recipe object
-    public Recipe(String name, String cuisineType, List<Ingredient> ingredients) {
-        this.name = name;
+    // EFFECTS: constructs a recipe object
+    public Recipe(String title, String cuisineType, List<Ingredient> ingredients) {
+        this.title = title;
         this.cuisineType = cuisineType;
         this.ingredients = new ArrayList<>(ingredients);
     }
 
-    //EFFECTS: returns a recipe's name
-    public String getName() {
-        return name;
+    // EFFECTS: returns a recipe's title
+    public String getTitle() {
+        return title;
     }
 
-    //EFFECTS: returns a recipe's cuisinetype
+    // EFFECTS: returns a recipe's cuisine type
     public String getCuisineType() {
         return cuisineType;
     }
 
-    //EFFECTS: returns a recipe's ingredients
+    // EFFECTS: returns a recipe's ingredients
     public List<Ingredient> getIngredients() {
         return ingredients;
     }
@@ -40,23 +40,5 @@ public class Recipe {
             }
         }
         return false;
-    }
-
-    // EFFECTS: returns list of missing ingredients which are not in availableIngredients
-    public List<String> getMissingIngredients(List<String> avaliableIngredients) {
-        List<String> missing = new ArrayList<>();
-        for(Ingredient ing: ingredients) {
-            boolean found = false;
-            for(String available: avaliableIngredients) {
-                if (ing.equalsSameName(available)) {
-                    found = true;
-                    break;
-                }
-            }
-            if(!found) {
-                missing.add(ing.getName());
-            }
-        }
-        return missing;
     }
 }
