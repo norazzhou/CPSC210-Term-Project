@@ -15,3 +15,5 @@ This project is interesting because it solves the problem of deciding what to co
 - As a user, I want to be able to view a list of the names of the recipes in my collection so that I can see what options are available.
 - As a user, I want to be able to select the ingredients I currently have at home and a cuisine type, so that the application can generate a list of recipes showing the overlap with my available ingredients and the missing items.
 - As a user, I want to be able to select one or more recipes from the recommended list so that the missing ingredients are automatically added to a shopping list.
+- As a user, when I select the quit option from the application menu, I want to be reminded to save my recipe list and shopping list to file and have the option to do so or not.
+- As a user, when I start the application, I want to be given the option to load my recipe list and shopping list from file.

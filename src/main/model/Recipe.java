@@ -32,9 +32,9 @@ public class Recipe {
 
     // EFFECTS: returns true if this recipe matches at least one ingredient from user's available list
     public boolean matchesAny(List<String> availableIngredients) {
-        for(Ingredient ing: ingredients) {
-            for(String available: availableIngredients) {
-                if(ing.equalsSameName(available)) {
+        for (Ingredient ing: ingredients) {
+            for (String available: availableIngredients) {
+                if (ing.equalsSameName(available)) {
                     return true;
                 }
             }

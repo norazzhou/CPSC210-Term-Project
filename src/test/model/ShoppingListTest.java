@@ -42,7 +42,7 @@ public class ShoppingListTest {
     }
 
     @Test
-    void testAddIngredientsToBuy(){
+    void testAddIngredientsToBuy() {
         testShoppingList.addIngredientToBuy("egg");
         testShoppingList.addIngredientToBuy("egg");
         assertEquals(1, testShoppingList.getIngredientsInShoppingList().size());

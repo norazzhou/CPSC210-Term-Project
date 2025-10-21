@@ -19,14 +19,15 @@ public class ShoppingList {
     // MODIFIES: this
     // EFFECTS: adds ingredient to shopping list if not already present
     public void addIngredientToBuy(String ingredient) {
-        if(!ingredientsToBuy.contains(ingredient)) {
+        if (!ingredientsToBuy.contains(ingredient)) {
             ingredientsToBuy.add(ingredient);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: adds all missing ingredients for the selected recipes
-    public void addMissingIngredients(List<Recipe> selectedRecipes, List<String> availableIngredients, RecipeList recipes) {
+    public void addMissingIngredients(List<Recipe> selectedRecipes, List<String> availableIngredients,
+                                      RecipeList recipes) {
         for (Recipe recipe : selectedRecipes) {
             List<String> missing = recipes.getMissingIngredients(recipe, availableIngredients);
             for (String ingredient : missing) {

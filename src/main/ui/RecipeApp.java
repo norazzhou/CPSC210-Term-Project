@@ -103,7 +103,7 @@ public class RecipeApp {
         } else {
             System.out.println("Your recipes:");
             for (Recipe r : recipes) {
-                System.out.println(" - " + r.getTitle() + " (" + r.getCuisineType() +")");
+                System.out.println(" - " + r.getTitle() + " (" + r.getCuisineType() + ")");
                 System.out.println("Ingredients:");
                 for (Ingredient i : r.getIngredients()) {
                     System.out.println(" + " + i.getName());

@@ -15,7 +15,7 @@ public class Ingredient {
 
     // EFFECTS: returns true if this ingredient has the same name as the submitted ingredient
     public boolean equalsSameName(String submittedIngredient) {
-        if(name.equals(submittedIngredient)){
+        if (name.equals(submittedIngredient)) {
             return true;
         } else {
             return false;
