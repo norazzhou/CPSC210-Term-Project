@@ -2,21 +2,30 @@ package ui;
 
 import model.Ingredient;
 import model.Recipe;
-import model.RecipeList;
-import model.ShoppingList;
+import model.UserData;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-// Recipe application
+// runs the recipe application
 public class RecipeApp {
-    private RecipeList recipeList;
-    private ShoppingList shoppingList;
+    private static final String JSON_STORE = "./data/userData.json"; 
     private Scanner input;
+
+    private UserData userData;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: runs the recipe application
     public RecipeApp() {
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+        userData = new UserData();
         runRecipeApp();
     }
 
@@ -24,8 +33,6 @@ public class RecipeApp {
     // EFFECTS: processes user input and user command
     private void runRecipeApp() {
         input = new Scanner(System.in);
-        recipeList = new RecipeList();
-        shoppingList = new ShoppingList();
 
         System.out.println("Welcome to the Recipe Finder!");
         boolean keepGoing = true;
@@ -48,6 +55,12 @@ public class RecipeApp {
                     viewShoppingList();
                     break;
                 case "5":
+                    saveUserData();
+                    break;
+                case "6":
+                    loadUserData();
+                    break;
+                case "7":
                     keepGoing = false;
                     break;
                 default:
@@ -65,7 +78,9 @@ public class RecipeApp {
         System.out.println("2 -> View all recipes");
         System.out.println("3 -> Find recipes by available ingredients");
         System.out.println("4 -> View shopping list");
-        System.out.println("5 -> Quit");
+        System.out.println("5 -> Save data");
+        System.out.println("6 -> Load data");
+        System.out.println("7 -> Quit");
         System.out.print("Enter choice: ");
     }
 
@@ -91,13 +106,13 @@ public class RecipeApp {
         }
 
         Recipe recipe = new Recipe(title, cuisineType, ingredients);
-        recipeList.addNewRecipe(recipe);
+        userData.getRecipeList().addNewRecipe(recipe);
         System.out.println("Recipe added successfully!");
     }
 
     // EFFECTS: prints all recipe titles in the recipe list
     private void viewRecipes() {
-        List<Recipe> recipes = recipeList.getRecipes();
+        List<Recipe> recipes = userData.getRecipeList().getRecipes();
         if (recipes.isEmpty()) {
             System.out.println("No recipes in your collection yet.");
         } else {
@@ -113,7 +128,8 @@ public class RecipeApp {
     }
 
     // MODIFIES: this
-    // EFFECTS: prompts user for available ingredients and optional cuisine, then displays matching recipes
+    // EFFECTS: prompts user for available ingredients and optional cuisine, displays matching recipes, 
+    //          and updates shopping list by removing available ingredients and adding missing ones
     private void findRecipesByIngredients() {
         System.out.print("Enter available ingredients (comma separated): ");
         String[] parts = input.nextLine().split(",");
@@ -128,7 +144,7 @@ public class RecipeApp {
             cuisine = "";
         }
 
-        List<Recipe> matches = recipeList.findMatchingRecipes(available, cuisine);
+        List<Recipe> matches = userData.getRecipeList().findMatchingRecipes(available, cuisine);
         if (matches.isEmpty()) {
             System.out.println("No matching recipes found.");
         } else {
@@ -141,20 +157,24 @@ public class RecipeApp {
             
             System.out.print("\nWould you like to add ALL missing ingredients to shopping list? (y/n): ");
             if (input.nextLine().equals("y")) {
+                for (String have : available) {
+                    userData.getShoppingList().removeIngredient(have);
+                }
+                
                 for (Recipe r : matches) {
-                    List<String> missing = recipeList.getMissingIngredients(r, available);
+                    List<String> missing = userData.getRecipeList().getMissingIngredients(r, available);
                     for (String m : missing) {
-                        shoppingList.addIngredientToBuy(m);
+                        userData.getShoppingList().addIngredientToBuy(m);
                     }
                 }
-                System.out.println("All missing ingredients added to shopping list.");
+                System.out.println("Shopping list updated: removed available items and added missing ingredients.");
             }
         }
     }
 
     // EFFECTS: displays current shopping list
     private void viewShoppingList() {
-        List<String> items = shoppingList.getIngredientsInShoppingList();
+        List<String> items = userData.getShoppingList().getIngredientsInShoppingList();
         if (items.isEmpty()) {
             System.out.println("Your shopping list is empty.");
         } else {
@@ -162,6 +182,26 @@ public class RecipeApp {
             for (String item : items) {
                 System.out.println(" - " + item);
             }
+        }
+    }
+    
+    private void saveUserData() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(userData);
+            jsonWriter.close();
+            System.out.println("Data saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+    
+    private void loadUserData() {
+        try {
+            userData = jsonReader.read();
+            System.out.println("Data loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 }

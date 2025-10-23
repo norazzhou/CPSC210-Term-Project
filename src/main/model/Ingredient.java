@@ -1,6 +1,10 @@
 package model;
 
-public class Ingredient {
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class Ingredient implements Writable {
     private String name;
 
     // EFFECTS: constructs an ingredient object
@@ -20,5 +24,12 @@ public class Ingredient {
         } else {
             return false;
         }
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        return json;
     }
 }

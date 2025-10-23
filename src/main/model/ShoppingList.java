@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ShoppingList {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class ShoppingList implements Writable {
     private List<String> ingredientsToBuy;
 
     // EFFECTS: constructs an empty shopping list
@@ -34,5 +39,20 @@ public class ShoppingList {
                 addIngredientToBuy(ingredient);
             }
         }
+    }
+
+    public void removeIngredient(String ingredient) {
+        ingredientsToBuy.remove(ingredient);
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray jsonArray = new JSONArray();
+        for (String ingredient : ingredientsToBuy) {
+            jsonArray.put(ingredient);
+        }
+        json.put("shoppingList", jsonArray);
+        return json;
     }
 }

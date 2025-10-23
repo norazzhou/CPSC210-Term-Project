@@ -3,7 +3,12 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RecipeList {
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+public class RecipeList implements Writable {
     private List<Recipe> recipes;
 
     // EFFECTS: constructs an empty recipe list
@@ -53,5 +58,23 @@ public class RecipeList {
             }
         }
         return missing;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("recipes", recipesToJson());
+        return json;
+    }
+
+    // EFFECTS: returns recipes in this recipe list as a JSON array
+    private JSONArray recipesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Recipe r : recipes) {
+            jsonArray.put(r.toJson());
+        }
+
+        return jsonArray;
     }
 }

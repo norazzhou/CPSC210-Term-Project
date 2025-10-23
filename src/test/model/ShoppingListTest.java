@@ -1,6 +1,7 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -65,5 +66,21 @@ public class ShoppingListTest {
         assertTrue(items.contains("pasta"));
         assertTrue(items.contains("cheese"));
         assertEquals(3, items.size());
+    }
+
+    @Test
+    void testRemoveIngredient() {
+        List<String> available = new ArrayList<>();
+        available.add("tomato");
+
+        List<Recipe> selected = new ArrayList<>();
+        selected.add(tomatoEgg);
+        selected.add(pasta);
+
+        testShoppingList.addMissingIngredients(selected, available, testRecipeList);
+
+        List<String> items = testShoppingList.getIngredientsInShoppingList();
+        testShoppingList.removeIngredient("pasta");
+        assertFalse(items.contains("pasta"));
     }
 }

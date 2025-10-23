@@ -1,0 +1,22 @@
+{
+    "shoppingList": {"shoppingList": ["egg"]},
+    "recipeList": {"recipes": [
+        {
+            "ingredients": [
+                {"name": "tomato"},
+                {"name": "mushroom"},
+                {"name": "pasta"}
+            ],
+            "cuisineType": "Italian",
+            "title": "Pasta"
+        },
+        {
+            "ingredients": [
+                {"name": "tomato"},
+                {"name": "egg"}
+            ],
+            "cuisineType": "Chinese",
+            "title": "Tomato Egg"
+        }
+    ]}
+}
