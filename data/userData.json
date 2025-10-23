@@ -1,0 +1,26 @@
+{
+    "shoppingList": {"shoppingList": [
+        "flour",
+        "milk",
+        "tomato"
+    ]},
+    "recipeList": {"recipes": [
+        {
+            "ingredients": [
+                {"name": "flour"},
+                {"name": "egg"},
+                {"name": "milk"}
+            ],
+            "cuisineType": "Western",
+            "title": "pancake"
+        },
+        {
+            "ingredients": [
+                {"name": "tomato"},
+                {"name": "egg"}
+            ],
+            "cuisineType": "Asian",
+            "title": "tomato egg stir-fry"
+        }
+    ]}
+}

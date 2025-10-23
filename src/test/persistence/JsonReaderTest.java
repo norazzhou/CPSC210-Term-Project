@@ -23,7 +23,7 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderEmptyUserData() {
-        JsonReader reader = new JsonReader("./data/testWriterEmptyUserData.json");
+        JsonReader reader = new JsonReader("./data/testReaderEmptyUserData.json");
         try {
             UserData userData = reader.read();
             assertTrue(userData.getRecipeList().getRecipes().isEmpty());
@@ -35,7 +35,7 @@ class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderGeneralUserData() {
-        JsonReader reader = new JsonReader("./data/testWriterGeneralUserData.json");
+        JsonReader reader = new JsonReader("./data/testReaderGeneralUserData.json");
         try {
             UserData userData = reader.read();
 
