@@ -37,9 +37,10 @@ public class Recipe implements Writable {
 
     // EFFECTS: returns true if this recipe matches at least one ingredient from user's available list
     public boolean matchesAny(List<String> availableIngredients) {
-        for (Ingredient ing: ingredients) {
-            for (String available: availableIngredients) {
-                if (ing.equalsSameName(available)) {
+        for (Ingredient ing : ingredients) {
+            String ingredientName = ing.getName().trim();
+            for (String available : availableIngredients) {
+                if (ingredientName.equals(available.trim())) {
                     return true;
                 }
             }

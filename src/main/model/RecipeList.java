@@ -31,11 +31,14 @@ public class RecipeList implements Writable {
     //          and match the given cuisine type if specified
     public List<Recipe> findMatchingRecipes(List<String> availableIngredients, String cuisineType) {
         List<Recipe> matching = new ArrayList<>();
-
+        List<String> normalized = new ArrayList<>();
+        for (String s : availableIngredients) {
+            normalized.add(s.trim());
+        }
+        
         for (Recipe r : recipes) {
-            boolean cuisineMatches = (cuisineType == "" || r.getCuisineType().equals(cuisineType));
-
-            if (cuisineMatches && r.matchesAny(availableIngredients)) {
+            boolean cuisineMatches = (cuisineType.isEmpty() || r.getCuisineType().equalsIgnoreCase(cuisineType));
+            if (cuisineMatches && r.matchesAny(normalized)) {
                 matching.add(r);
             }
         }
