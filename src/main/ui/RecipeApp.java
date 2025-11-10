@@ -42,36 +42,33 @@ public class RecipeApp {
 
         while (keepGoing) {
             displayMenu();
-            String command = input.nextLine();
-
-            switch (command) {
-                case "1":
-                    addRecipe();
-                    break;
-                case "2":
-                    viewRecipes();
-                    break;
-                case "3":
-                    findRecipesByIngredients();
-                    break;
-                case "4":
-                    viewShoppingList();
-                    break;
-                case "5":
-                    saveUserData();
-                    break;
-                case "6":
-                    loadUserData();
-                    break;
-                case "7":
-                    keepGoing = false;
-                    break;
-                default:
-                    System.out.println("Invalid selection. Please try again.");
-            }
+            keepGoing = handleCommand(input.nextLine());
         }
-
         System.out.println("Goodbye!");
+    }
+
+    //MODIFIES: this
+    // EFFECTS:  processes the given user command by calling the corresponding method;
+    //           returns false if the user chooses to quit (option "7"), otherwise return true
+    public boolean handleCommand(String c) {
+        if (c.equals("1")) {
+            addRecipe();
+        } else if (c.equals("2")) {
+            viewRecipes();
+        } else if (c.equals("3")) {
+            findRecipesByIngredients();
+        } else if (c.equals("4")) {
+            viewShoppingList();
+        } else if (c.equals("5")) {
+            saveUserData();
+        } else if (c.equals("6")) {
+            loadUserData();
+        } else if (c.equals("7")) {
+            return false;
+        } else {
+            System.out.println("Invalid selection. Please try again.");
+        }
+        return true;
     }
 
     // EFFECTS: displays menu of options to user
@@ -130,47 +127,64 @@ public class RecipeApp {
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: prompts user for available ingredients and optional cuisine, displays matching recipes, 
-    //          and updates shopping list by removing available ingredients and adding missing ones
-    private void findRecipesByIngredients() {
-        System.out.print("Enter available ingredients (comma separated): ");
-        String[] parts = input.nextLine().split(",");
-        List<String> available = new ArrayList<>();
-        for (String s : parts) {
-            available.add(s);
-        }
 
-        System.out.print("Enter a cuisine type to filter (or press Enter to skip): ");
-        String cuisine = input.nextLine();
-        if (cuisine.isEmpty()) {
-            cuisine = "";
-        }
+    // MODIFIES: this
+    // EFFECTS: prompts user for available ingredients and optional cuisine, 
+    //          displays matching recipes, and optionally updates shopping list
+    private void findRecipesByIngredients() {
+        List<String> available = promptAvailableIngredients();
+        String cuisine = promptCuisineType();
 
         List<Recipe> matches = userData.getRecipeList().findMatchingRecipes(available, cuisine);
         if (matches.isEmpty()) {
             System.out.println("No matching recipes found.");
-        } else {
-            System.out.println("Matching recipes:");
-            int index = 1;
-            for (Recipe r : matches) {
-                System.out.println(index + ". " + r.getTitle() + " (" + r.getCuisineType() + ")");
-                index++;
-            }
-            
-            System.out.print("\nWould you like to add ALL missing ingredients to shopping list? (y/n): ");
-            if (input.nextLine().equals("y")) {
-                for (String have : available) {
-                    userData.getShoppingList().removeIngredient(have);
-                }
-                
-                for (Recipe r : matches) {
-                    List<String> missing = userData.getRecipeList().getMissingIngredients(r, available);
-                    for (String m : missing) {
-                        userData.getShoppingList().addIngredientToBuy(m);
-                    }
-                }
-                System.out.println("Shopping list updated: removed available items and added missing ingredients.");
+            return;
+        }
+
+        displayMatches(matches);
+        System.out.print("\nAdd ALL missing ingredients to shopping list? (y/n): ");
+        if (input.nextLine().equals("y")) {
+            updateShoppingList(available, matches);
+            System.out.println("Shopping list updated: removed available and added missing ingredients.");
+        }
+    }
+
+    // EFFECTS: prompts user and returns list of available ingredients
+    private List<String> promptAvailableIngredients() {
+        System.out.print("Enter available ingredients (comma separated): ");
+        String[] parts = input.nextLine().split(",");
+        List<String> list = new ArrayList<>();
+        for (String s : parts) {
+            list.add(s.trim());
+        }
+        return list;
+    }
+
+    // EFFECTS: prompts user for optional cuisine type, returns "" if skipped
+    private String promptCuisineType() {
+        System.out.print("Enter a cuisine type to filter (or press Enter to skip): ");
+        String cuisine = input.nextLine().trim();
+        return cuisine.isEmpty() ? "" : cuisine;
+    }
+
+    // EFFECTS: displays matching recipes
+    private void displayMatches(List<Recipe> matches) {
+        System.out.println("Matching recipes:");
+        int i = 1;
+        for (Recipe r : matches) {
+            System.out.println(i++ + ". " + r.getTitle() + " (" + r.getCuisineType() + ")");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes available ingredients and adds missing ones to shopping list
+    private void updateShoppingList(List<String> available, List<Recipe> matches) {
+        for (String have : available) {
+            userData.getShoppingList().removeIngredient(have);
+        }
+        for (Recipe r : matches) {
+            for (String m : userData.getRecipeList().getMissingIngredients(r, available)) {
+                userData.getShoppingList().addIngredientToBuy(m);
             }
         }
     }

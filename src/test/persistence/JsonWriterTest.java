@@ -1,6 +1,8 @@
 package persistence;
 
 import model.*;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -13,6 +15,22 @@ import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
 @ExcludeFromJacocoGeneratedReport
 class JsonWriterTest extends JsonTest {
+    private Recipe pasta;
+    private Recipe stirFry;
+
+    @BeforeEach
+    void runBefore() {
+        pasta = new Recipe("Pasta", "Italian", Arrays.asList(
+            new Ingredient("tomato"),
+            new Ingredient("mushroom"),
+            new Ingredient("pasta")
+            ));
+
+        stirFry = new Recipe("Tomato Egg", "Chinese", Arrays.asList(
+            new Ingredient("tomato"),
+            new Ingredient("egg")
+            ));
+    }
 
     @Test
     void testWriterInvalidFile() {
@@ -47,16 +65,6 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralUserData() {
         try {
             UserData userData = new UserData();
-
-            Recipe pasta = new Recipe("Pasta", "Italian", Arrays.asList(
-                    new Ingredient("tomato"),
-                    new Ingredient("mushroom"),
-                    new Ingredient("pasta")
-            ));
-            Recipe stirFry = new Recipe("Tomato Egg", "Chinese", Arrays.asList(
-                    new Ingredient("tomato"),
-                    new Ingredient("egg")
-            ));
 
             userData.getRecipeList().addNewRecipe(pasta);
             userData.getRecipeList().addNewRecipe(stirFry);
