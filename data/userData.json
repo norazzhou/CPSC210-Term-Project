@@ -1,26 +1,26 @@
 {
     "shoppingList": {"shoppingList": [
-        "flour",
-        "milk",
-        "tomato"
+        "pasta",
+        "onion",
+        "egg"
     ]},
     "recipeList": {"recipes": [
         {
             "ingredients": [
-                {"name": "flour"},
-                {"name": "egg"},
-                {"name": "milk"}
+                {"name": "tomato"},
+                {"name": "pasta"},
+                {"name": "onion"}
             ],
-            "cuisineType": "Western",
-            "title": "pancake"
+            "cuisineType": "Italian",
+            "title": "pasta"
         },
         {
             "ingredients": [
                 {"name": "tomato"},
                 {"name": "egg"}
             ],
-            "cuisineType": "Asian",
-            "title": "tomato egg stir-fry"
+            "cuisineType": "Chinese",
+            "title": "tomato egg stir fry"
         }
     ]}
 }

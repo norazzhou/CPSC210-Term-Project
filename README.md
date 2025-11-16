@@ -12,8 +12,24 @@ This project is interesting because it solves the problem of deciding what to co
 ## User Stories
 
 - As a user, I want to be able to add a recipe to my recipe collection and specify its name, cuisine type and list of ingredients.
-- As a user, I want to be able to view a list of the names of the recipes in my collection so that I can see what options are available.
+- As a user, I want to be able to view a list of recipes in my collection so that I can see what options are available.
 - As a user, I want to be able to select the ingredients I currently have at home and a cuisine type, so that the application can generate a list of recipes showing the overlap with my available ingredients and the missing items.
 - As a user, I want to be able to select one or more recipes from the recommended list so that the missing ingredients are automatically added to a shopping list.
 - As a user, when I select the quit option from the application menu, I want to be reminded to save my recipe list and shopping list to file and have the option to do so or not.
 - As a user, when I start the application, I want to be given the option to load my recipe list and shopping list from file.
+
+# Instructions for End User
+
+- You can view the panel that displays the recipes that have already been added to your recipe list by clicking the button "View Recipes" on the left sidebar. Then, you can see all recipes currently stored in your collection on the left side of the main display area.
+
+- You can generate the first required action related to the user story "adding multiple recipes to a recipe list by clicking the button labelled "Add Recipe" on the left sidebar. This will open small dialog boxes where you can enter the recipes title, cuisine type, and multiple ingredients.
+
+- You can generate the second required action related to the user story "finding recipes by ingredients" by clicking the button labelled "Find Recipes". This allows you to input available ingredients and cuisine type. The application will display all matching recipes in the middle panel and can also add all missing ingredients to your shopping list.
+
+- You can generate the second required action related to the user story "finding recipes by ingredients" by clicking the button labelled "Find Recipes". This allows you to input available ingredients and cuisine type. The application will display all matching recipes in the middle panel and can also add all missing ingredients to your shopping list.
+
+- You can locate my visual component by observing the splash screen image that appears briefly when the application starts.
+
+- You can save the state of my application by clicking the button labelled "Save Data" on the left sidebar. This saves all recipes and your shopping list into the file `./data/userData.json`.
+
+- You can reload the state of my application by clicking the button labelled "Load Data" on the left sidebar. This restores your previously saved recipes and shopping list from the same file.
