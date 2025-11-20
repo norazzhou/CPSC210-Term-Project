@@ -50,8 +50,9 @@ public class RecipeAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: creates 3-column display areas for Recipes, Matches, Shopping List
     private void addDisplayAreas() {
-        JPanel displayPanel = new JPanel(new GridLayout(1, 3, 10, 10));
-        displayPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JPanel displayPanel = new JPanel();
+        displayPanel.setLayout(new GridLayout(1, 3, 10, 10));
+        // displayPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         recipeArea = createTextArea("Recipes");
         matchingArea = createTextArea("Matching Recipes");
@@ -64,7 +65,7 @@ public class RecipeAppGUI extends JFrame {
         add(displayPanel, BorderLayout.CENTER);
     }
 
-    // EFFECTS: helper to create a titled text area
+    // EFFECTS: helper method to create a titled text area
     private JTextArea createTextArea(String title) {
         JTextArea area = new JTextArea();
         area.setEditable(false);
@@ -76,7 +77,8 @@ public class RecipeAppGUI extends JFrame {
     // MODIFIES: this
     // EFFECTS: adds control buttons for all actions
     private void addControlButtons() {
-        JPanel buttonPanel = new JPanel(new GridLayout(6, 1, 5, 5));
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new GridLayout(6, 1, 5,5));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         buttonPanel.add(new JButton(new AddRecipeAction()));
@@ -169,7 +171,7 @@ public class RecipeAppGUI extends JFrame {
             List<Recipe> matches = userData.getRecipeList().findMatchingRecipes(available, cuisine);
 
             if (matches.isEmpty()) {
-                showNoMatchMessage();
+                matchingArea.setText("No matching recipes found.");
             } else {
                 displayMatches(matches);
                 if (confirmAddToShoppingList()) {
@@ -200,12 +202,6 @@ public class RecipeAppGUI extends JFrame {
         private String getCuisineType() {
             String cuisine = JOptionPane.showInputDialog("Enter cuisine type (or leave empty):");
             return (cuisine == null) ? "" : cuisine;
-        }
-
-        // MODIFIES: this
-        // EFFECTS: updates the matchingArea to display a message indicating no matches found.
-        private void showNoMatchMessage() {
-            matchingArea.setText("No matching recipes found.");
         }
 
         // REQUIRES: matches is not null
