@@ -26,18 +26,7 @@ public class ShoppingList implements Writable {
     public void addIngredientToBuy(String ingredient) {
         if (!ingredientsToBuy.contains(ingredient)) {
             ingredientsToBuy.add(ingredient);
-        }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: adds all missing ingredients for the selected recipes
-    public void addMissingIngredients(List<Recipe> selectedRecipes, List<String> availableIngredients,
-                                      RecipeList recipes) {
-        for (Recipe recipe : selectedRecipes) {
-            List<String> missing = recipes.getMissingIngredients(recipe, availableIngredients);
-            for (String ingredient : missing) {
-                addIngredientToBuy(ingredient);
-            }
+            EventLog.getInstance().logEvent(new Event("Ingredient added to shopping list: " + ingredient));
         }
     }
 

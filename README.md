@@ -33,3 +33,18 @@ This project is interesting because it solves the problem of deciding what to co
 - You can save the state of my application by clicking the button labelled "Save Data" on the left sidebar. This saves all recipes and your shopping list into the file `./data/userData.json`.
 
 - You can reload the state of my application by clicking the button labelled "Load Data" on the left sidebar. This restores your previously saved recipes and shopping list from the same file.
+
+# Phase 4: Task 2
+===== EVENT LOG =====
+Wed Nov 26 22:48:33 PST 2025
+Added recipe: omelette
+--------------------
+Wed Nov 26 22:49:25 PST 2025
+Added recipe: cookie
+--------------------
+Wed Nov 26 22:49:47 PST 2025
+Ingredient added to shopping list: flour
+--------------------
+Wed Nov 26 22:49:47 PST 2025
+Ingredient added to shopping list: chocolate
+--------------------

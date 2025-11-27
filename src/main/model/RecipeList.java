@@ -25,6 +25,7 @@ public class RecipeList implements Writable {
     // EFFECTS: adds a recipe to the recipe list
     public void addNewRecipe(Recipe recipe) {
         recipes.add(recipe); 
+        EventLog.getInstance().logEvent(new Event("Added recipe: " + recipe.getTitle()));
     }
 
     // EFFECTS: returns a list of recipes that contain at least one of the user's available ingredients

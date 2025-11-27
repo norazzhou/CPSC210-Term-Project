@@ -4,9 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,38 +47,14 @@ public class ShoppingListTest {
         assertEquals(1, testShoppingList.getIngredientsInShoppingList().size());
         assertTrue(testShoppingList.getIngredientsInShoppingList().contains("egg"));
     }
-    
-    @Test
-    void testAddMissingIngredients() {
-        List<String> available = new ArrayList<>();
-        available.add("tomato");
-
-        List<Recipe> selected = new ArrayList<>();
-        selected.add(tomatoEgg);
-        selected.add(pasta);
-
-        testShoppingList.addMissingIngredients(selected, available, testRecipeList);
-
-        List<String> items = testShoppingList.getIngredientsInShoppingList();
-        assertTrue(items.contains("egg"));
-        assertTrue(items.contains("pasta"));
-        assertTrue(items.contains("cheese"));
-        assertEquals(3, items.size());
-    }
 
     @Test
     void testRemoveIngredient() {
-        List<String> available = new ArrayList<>();
-        available.add("tomato");
-
-        List<Recipe> selected = new ArrayList<>();
-        selected.add(tomatoEgg);
-        selected.add(pasta);
-
-        testShoppingList.addMissingIngredients(selected, available, testRecipeList);
-
-        List<String> items = testShoppingList.getIngredientsInShoppingList();
-        testShoppingList.removeIngredient("pasta");
-        assertFalse(items.contains("pasta"));
+        testShoppingList.addIngredientToBuy("egg");
+        testShoppingList.addIngredientToBuy("pasta");
+        testShoppingList.removeIngredient("egg");
+        assertEquals(1, testShoppingList.getIngredientsInShoppingList().size());
+        assertFalse(testShoppingList.getIngredientsInShoppingList().contains("egg"));
+        assertTrue(testShoppingList.getIngredientsInShoppingList().contains("pasta"));
     }
 }
