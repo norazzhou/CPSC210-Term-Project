@@ -35,6 +35,7 @@ This project is interesting because it solves the problem of deciding what to co
 - You can reload the state of my application by clicking the button labelled "Load Data" on the left sidebar. This restores your previously saved recipes and shopping list from the same file.
 
 # Phase 4: Task 2
+
 ===== EVENT LOG =====
 Wed Nov 26 22:48:33 PST 2025
 Added recipe: omelette
@@ -48,3 +49,7 @@ Ingredient added to shopping list: flour
 Wed Nov 26 22:49:47 PST 2025
 Ingredient added to shopping list: chocolate
 --------------------
+
+# Phase 4: Task 3
+
+If I had more time to improve my design, first I would increase the cohesion of the GUI. Right now, `RecipeAppGUI` handles many differnet responsibilities, including displaying information, processing user input, and performing model updates. This makes the class large and difficult to maintain. Therefore I would refactor the function for adding recipes, finding matches, and update the shopping list into a seperate class. So that the GUI would focus only on showing information. Also, I would reduce coupling between the GUI and model, and add exceptions for checking invalid data that users input. These would prevents invalid states and make the program more robust.

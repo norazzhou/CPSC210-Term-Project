@@ -44,7 +44,6 @@ public class RecipeAppGUI extends JFrame {
         addControlButtons();
         addDisplayAreas();
 
-        // Print EventLog on exit
         addWindowListener(new LogPrinter());
 
         setVisible(true);

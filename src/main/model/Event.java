@@ -3,7 +3,9 @@ package model;
 import java.util.Calendar;
 import java.util.Date;
 
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 /**
  * Represents an alarm system event.
  */
